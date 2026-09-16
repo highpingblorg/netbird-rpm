@@ -6,7 +6,7 @@
 %global debug_package %{nil}
 
 Name:           netbird-management
-Version:        0.77.1
+Version:        0.78.2
 Release:        0%{?dist}
 Summary:        Backend management server component for netbird
 License:        AGPL-3.0-only AND BSD-3-Clause
@@ -119,6 +119,8 @@ install -d %{buildroot}/var/lib/netbird
 %{_datadir}/zsh/site-functions/_netbird-mgmt
 
 %changelog
+* Wed Sep 16 2026 highpingblorg@pm.me - 0.78.2-0
+- Bump netbird version to 0.78.2
 * Tue Aug 25 2026 highpingblorg@pm.me - 0.77.1-0
 - Bump netbird version to 0.77.1
 * Mon Jul 27 2026 highpingblorg@pm.me - 0.75.0-0
