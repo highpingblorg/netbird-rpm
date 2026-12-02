@@ -7,7 +7,7 @@
 %global debug_package %{nil}
 
 Name:           netbird-relay
-Version:        0.79.0
+Version:        0.80.0
 Release:        0%{?dist}
 Summary:        Backend relay server component for netbird
 License:        AGPL-3.0-only AND BSD-3-Clause
@@ -54,6 +54,8 @@ install -d %{buildroot}/var/lib/netbird
 %dir /var/lib/netbird
 
 %changelog
+* Wed Dec 02 2026 highpingblorg@pm.me - 0.80.0-0
+- Bump netbird version to 0.80.0
 * Wed Dec 02 2026 highpingblorg@pm.me - 0.79.0-0
 - Bump netbird version to 0.79.0
 * Wed Sep 16 2026 highpingblorg@pm.me - 0.78.2-0
