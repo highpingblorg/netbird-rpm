@@ -4,7 +4,7 @@
 %global debug_package %{nil}
 
 Name:           netbird-server
-Version:        0.82.1
+Version:        0.83.2
 Release:        0%{?dist}
 Summary:        Backend combined server (Management + Signal + Relay + STUN)
 License:        AGPL-3.0-only AND BSD-3-Clause
@@ -117,6 +117,8 @@ install -d %{buildroot}/var/lib/netbird
 %{_datadir}/zsh/site-functions/_netbird-server
 
 %changelog
+* Wed Dec 02 2026 highpingblorg@pm.me - 0.83.2-0
+- Bump netbird version to 0.83.2
 * Wed Dec 02 2026 highpingblorg@pm.me - 0.82.1-0
 - Bump netbird version to 0.82.1
 * Wed Dec 02 2026 highpingblorg@pm.me - 0.81.5-0
