@@ -41,7 +41,15 @@ Supported >= EL9
 
 ## Releasing
 
-Bump `Version:` in the spec files, commit, then push a `v<version>` tag. The [COPR build workflow](.github/workflows/copr-build.yml) submits a build of the tagged commit for every package in the [highpingblorg/netbird](https://copr.fedorainfracloud.org/coprs/highpingblorg/netbird/) COPR project and reports the results.
+Releases are automated:
+
+1. The [update workflow](.github/workflows/update-netbird.yml) checks daily for a new stable [upstream release](https://github.com/netbirdio/netbird/releases). When one is found, it runs `scripts/bump-version.sh` and opens a pull request `Bump to version <version>`.
+2. Merging that pull request into `master` triggers the [tag workflow](.github/workflows/tag-release.yml), which creates the `v<version>` tag and starts the COPR build.
+3. The [COPR build workflow](.github/workflows/copr-build.yml) submits a build for every package in the [highpingblorg/netbird](https://copr.fedorainfracloud.org/coprs/highpingblorg/netbird/) COPR project and reports the results.
+
+Manual bump: run `scripts/bump-version.sh <version>`, commit and push to `master` (or push a `v<version>` tag yourself).
+
+The update workflow needs **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests** enabled.
 
 ## Files
 

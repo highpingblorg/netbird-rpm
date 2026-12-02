@@ -1,0 +1,65 @@
+name: Check for new netbird release
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-netbird
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compare upstream release with packaged version
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          latest="$(gh api repos/netbirdio/netbird/releases/latest --jq .tag_name)"
+          latest="${latest#v}"
+          current="$(awk '/^Version:/{print $2; exit}' netbird.spec)"
+          echo "upstream=$latest packaged=$current"
+
+          if [ "$latest" = "$current" ] || \
+             [ "$(printf '%s\n%s\n' "$current" "$latest" | sort -V | tail -n1)" != "$latest" ]; then
+            echo "Up to date."
+            exit 0
+          fi
+
+          if git ls-remote --exit-code --heads origin "bump/v$latest" >/dev/null; then
+            echo "Branch bump/v$latest already exists, skipping."
+            exit 0
+          fi
+
+          echo "version=$latest" >> "$GITHUB_OUTPUT"
+
+      - name: Bump spec files and open pull request
+        if: steps.check.outputs.version != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.check.outputs.version }}
+        run: |
+          scripts/bump-version.sh "$VERSION"
+
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -b "bump/v$VERSION"
+          git commit -am "Bump to version $VERSION"
+          git push origin "bump/v$VERSION"
+
+          gh pr create \
+            --base master \
+            --head "bump/v$VERSION" \
+            --title "Bump to version $VERSION" \
+            --body "Automated bump to upstream netbird [v$VERSION](https://github.com/netbirdio/netbird/releases/tag/v$VERSION).
+
+          Merging this PR tags \`v$VERSION\` and starts the COPR build."

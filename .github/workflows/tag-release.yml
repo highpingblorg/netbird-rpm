@@ -1,0 +1,37 @@
+name: Tag release
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - '*.spec'
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tag version and trigger COPR build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(awk '/^Version:/{print $2; exit}' netbird.spec)"
+          tag="v$version"
+
+          if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null; then
+            echo "Tag $tag already exists, nothing to do."
+            exit 0
+          fi
+
+          git tag "$tag"
+          git push origin "$tag"
+
+          # Tags pushed with GITHUB_TOKEN don't trigger 'push: tags' workflows,
+          # so dispatch the COPR build explicitly.
+          gh workflow run copr-build.yml --ref "$tag"
