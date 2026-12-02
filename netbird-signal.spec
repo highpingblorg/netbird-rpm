@@ -7,7 +7,7 @@
 %global debug_package %{nil}
 
 Name:           netbird-signal
-Version:        0.81.5
+Version:        0.82.1
 Release:        0%{?dist}
 Summary:        Backend signal server component for netbird
 License:        AGPL-3.0-only AND BSD-3-Clause
@@ -120,6 +120,8 @@ install -d %{buildroot}/var/lib/netbird
 %{_datadir}/zsh/site-functions/_%{name}
 
 %changelog
+* Wed Dec 02 2026 highpingblorg@pm.me - 0.82.1-0
+- Bump netbird version to 0.82.1
 * Wed Dec 02 2026 highpingblorg@pm.me - 0.81.5-0
 - Bump netbird version to 0.81.5
 * Wed Dec 02 2026 highpingblorg@pm.me - 0.80.0-0
