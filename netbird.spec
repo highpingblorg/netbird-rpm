@@ -6,7 +6,7 @@
 %global debug_package %{nil}
 
 Name:           netbird
-Version:        0.78.2
+Version:        0.79.0
 Release:        0%{?dist}
 Summary:        Mesh VPN based on WireGuard
 License:        AGPL-3.0-only AND BSD-3-Clause
@@ -115,6 +115,8 @@ install -d %{buildroot}%{_sysconfdir}/%{name}
 %{_datadir}/zsh/site-functions/_%{name}
 
 %changelog
+* Wed Dec 02 2026 highpingblorg@pm.me - 0.79.0-0
+- Bump netbird version to 0.79.0
 * Wed Sep 16 2026 highpingblorg@pm.me - 0.78.2-0
 - Bump netbird version to 0.78.2
 * Tue Aug 25 2026 highpingblorg@pm.me - 0.77.1-0
