@@ -1,5 +1,8 @@
 # netbird — RPM package
 
+> [!WARNING]
+> **This repository is archived and no longer maintained.** No new versions will be packaged.
+
 An RPM package of [netbird](https://github.com/netbirdio/netbird), derived from the [openSUSE package](https://build.opensuse.org/package/show/openSUSE:Factory/netbird). Builds the client, `combined`, `management`, `signal`, and `relay` server components and shell completions.
 
 ## Overview
